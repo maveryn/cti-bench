@@ -10,14 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="static/index.css">
+  <link rel="stylesheet" href="static/index.css?v=2">
 </head>
-<body>
+<body id="top">
+  <nav class="paperpage-nav" aria-label="Page sections">
+    <a href="#top">CTIBench</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#results">Results</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#BibTeX">Cite</a>
+  </nav>
   <section class="hero paperpage-hero">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <div class="paperpage-hero-header">
-          <h1 class="title is-1 publication-title">CTIBench: A Benchmark for Evaluating LLMs in Cyber Threat Intelligence</h1>
+          <h1 class="title is-1 publication-title">CTIBench <span>A Benchmark for Evaluating LLMs in Cyber Threat Intelligence</span></h1>
           <div class="publication-authors">
             <span class="author-block">Md Tanvirul Alam</span><span class="author-sep">·</span>
             <span class="author-block">Dipkamal Bhusal</span><span class="author-sep">·</span>
@@ -47,15 +54,16 @@
           </div>
         </div>
 
+        <p class="research-question">How well can language models translate cybersecurity knowledge into practical threat intelligence?</p>
         <div class="paperpage-showcase-wrap">
           <div class="paperpage-teaser-frame">
-            <img src="assets/figures/ctibench-overview.png" alt="Overview of the CTIBench task suite">
+            <a href="assets/figures/ctibench-overview.png"><img src="assets/figures/ctibench-overview.png" alt="Open the overview of all five CTIBench tasks"></a>
           </div>
         </div>
 
         <div class="paperpage-summary-wrap">
           <p class="paperpage-summary">
-            CTIBench evaluates whether language models can reason over practical cyber threat intelligence tasks, from CTI knowledge and vulnerability analysis to ATT&amp;CK technique extraction and threat actor attribution.
+            Across five models, ChatGPT-4 led on knowledge questions and root-cause mapping. Gemini-1.5 produced the smallest errors in vulnerability severity scores.
           </p>
         </div>
       </div>
@@ -69,8 +77,7 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-              Cyber threat intelligence (CTI) is crucial in today's cybersecurity landscape, providing essential insights to understand and mitigate the ever-evolving cyber threats. The recent rise of Large Language Models (LLMs) have shown potential in this domain, but concerns about their reliability, accuracy, and hallucinations persist. CTIBench introduces a suite of benchmark datasets focused on evaluating LLM performance in CTI applications, providing insight into their strengths and weaknesses in applied cyber-threat analysis.
-            </p>
+              CTIBench evaluates how well large language models answer cyber threat intelligence (CTI) questions, map vulnerabilities to weaknesses, estimate severity, extract ATT&amp;CK techniques and attribute threat reports. The tasks range from selecting one answer to identifying multiple techniques in a single report. We evaluate five models and examine where their errors overlap.</p>
           </div>
         </div>
       </div>
@@ -87,7 +94,7 @@
         </article>
         <article class="paperpage-card">
           <h3>4,610 Examples</h3>
-          <p>Released benchmark examples plus a 2021 comparison split for root-cause mapping.</p>
+          <p>The main benchmark contains 4,610 examples. A separate 2021 split adds 1,000 for root-cause mapping.</p>
         </article>
         <article class="paperpage-card">
           <h3>Practical CTI</h3>
@@ -97,45 +104,72 @@
     </div>
   </section>
 
-  <section class="section paperpage-story">
+  <section id="tasks" class="section paperpage-story">
     <div class="container is-max-desktop">
       <h2 class="title is-3">Benchmark Tasks</h2>
+      <p class="examples-note">Open a card to see a shortened example and its reference answer. The mapping and severity tasks use the same vulnerability description.</p>
       <div class="paperpage-task-grid paperpage-balanced-grid paperpage-balanced-grid--5">
         <article class="paperpage-card">
           <h3>CTI-MCQ</h3>
           <p>Multiple-choice questions over CTI knowledge, standards, mitigations, attack patterns, and weaknesses.</p>
+          <details>
+            <summary>View example</summary>
+            <p>Which mitigation restricts backup configuration and management to specific accounts?</p>
+            <ol type="A"><li>Behavior Prevention on Endpoint</li><li>Network Segmentation</li><li>User Account Management</li><li>Exploit Protection</li></ol>
+            <p class="reference"><strong>Reference answer</strong><br>C · User Account Management (M1018)</p>
+          </details>
         </article>
         <article class="paperpage-card">
           <h3>CTI-RCM</h3>
           <p>Map CVE descriptions to Common Weakness Enumeration root causes.</p>
+          <details>
+            <summary>View example</summary>
+            <p>In PaddlePaddle before 2.6.0, an out-of-bounds access in <code>paddle.mode</code> can crash the process and cause a denial of service. Which CWE does the record identify?</p>
+            <p class="reference"><strong>Reference answer</strong><br>CWE-125 · Out-of-bounds Read</p>
+          </details>
         </article>
         <article class="paperpage-card">
           <h3>CTI-VSP</h3>
           <p>Predict CVSS v3.1 vector strings from vulnerability descriptions.</p>
+          <details>
+            <summary>View example</summary>
+            <p>In PaddlePaddle before 2.6.0, an out-of-bounds access in <code>paddle.mode</code> can crash the process and cause a denial of service. What CVSS v3.1 vector does the record assign?</p>
+            <p class="reference"><strong>Reference answer</strong><br><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code></p>
+          </details>
         </article>
         <article class="paperpage-card">
           <h3>CTI-ATE</h3>
-          <p>Extract MITRE ATT&amp;CK Enterprise technique IDs from threat descriptions.</p>
+          <p>Extract MITRE ATT&amp;CK technique IDs from threat descriptions.</p>
+          <details>
+            <summary>View example</summary>
+            <p>A report describes the use of the <code>at</code> command to schedule a task for a specific date and time. Which ATT&amp;CK parent technique applies?</p>
+            <p class="reference"><strong>Reference answer</strong><br>T1053 · Scheduled Task/Job</p>
+          </details>
         </article>
         <article class="paperpage-card">
           <h3>CTI-TAA</h3>
           <p>Attribute anonymized threat reports to known threat actors or plausible related groups.</p>
+          <details>
+            <summary>View example</summary>
+            <p>A report describes campaigns targeting Indian government and defense organizations. The campaigns share infrastructure and use AllaKore RAT and DRat. Which group does the report name?</p>
+            <p class="reference"><strong>Reference answer</strong><br>SideCopy · Attribution in the original report</p>
+          </details>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section paperpage-story">
+  <section id="results" class="section paperpage-story">
     <div class="container is-max-desktop">
       <h2 class="title is-3">Results</h2>
       <div class="paperpage-story-stack">
         <div class="paperpage-result-grid">
           <article class="paperpage-card">
-            <span class="result-value">71.0</span>
+            <span class="result-value">71.0%</span>
             <p>Best CTI-MCQ accuracy from ChatGPT-4.</p>
           </article>
           <article class="paperpage-card">
-            <span class="result-value">72.0</span>
+            <span class="result-value">72.0%</span>
             <p>Best CTI-RCM accuracy from ChatGPT-4.</p>
           </article>
           <article class="paperpage-card">
@@ -143,22 +177,22 @@
             <p>Best CTI-VSP MAD from Gemini-1.5, where lower is better.</p>
           </article>
           <article class="paperpage-card">
-            <span class="result-value">86</span>
-            <p>Best plausible CTI-TAA accuracy from ChatGPT-4.</p>
+            <span class="result-value">86%</span>
+            <p>ChatGPT-4 accuracy when plausible attributions count.</p>
           </article>
         </div>
 
-        <div class="paperpage-table-wrap">
+        <div class="paperpage-table-wrap" role="region" tabindex="0" aria-label="Results from Table 1, scroll horizontally on small screens">
           <table class="paperpage-results-table">
             <thead>
               <tr>
-                <th>Model</th>
-                <th>CTI-MCQ Acc</th>
-                <th>CTI-RCM Acc</th>
-                <th>CTI-VSP MAD</th>
-                <th>CTI-ATE Macro-F1</th>
-                <th>TAA Correct</th>
-                <th>TAA Plausible</th>
+                <th scope="col">Model</th>
+                <th scope="col">MCQ<br>Accuracy ↑</th>
+                <th scope="col">RCM<br>Accuracy ↑</th>
+                <th scope="col">VSP<br>MAD ↓</th>
+                <th scope="col">ATE<br>Macro-F1 ↑</th>
+                <th scope="col">TAA<br>Correct ↑</th>
+                <th scope="col">TAA<br>Plausible ↑</th>
               </tr>
             </thead>
             <tbody>
@@ -210,34 +244,39 @@
             </tbody>
           </table>
         </div>
+        <p class="result-note"><a href="assets/pdfs/ctibench.pdf#page=7">Table 1</a> reports accuracy in percent and F1 on a 0–1 scale. Lower mean absolute deviation (MAD) indicates a closer match to the reference severity score. Correct attribution includes aliases. Plausible attribution also credits related groups.</p>
       </div>
     </div>
   </section>
 
-  <section class="section paperpage-story">
+  <section id="analysis" class="section paperpage-story">
     <div class="container is-max-desktop">
       <h2 class="title is-3">Analysis</h2>
       <div class="paperpage-story-stack">
         <div class="paperpage-story-text">
           <p>
-            CTIBench exposes structured weaknesses across CTI tasks. Larger models make correlated errors on multiple-choice CTI questions, performance varies between ATT&amp;CK and CWE knowledge, and vulnerability severity prediction remains difficult for CVSS metrics such as privileges, scope, confidentiality, and integrity.
-          </p>
+            All five models missed the same 293 of 2,500 multiple-choice questions. The analysis below examines shared errors, the source of the questions and the information available in vulnerability descriptions.</p>
         </div>
         <div class="paperpage-visual-grid paperpage-balanced-grid paperpage-balanced-grid--5">
           <div class="paperpage-gallery-card">
-            <img src="assets/figures/error-correlation.png" alt="Error correlation for CTI-MCQ">
+            <a href="assets/figures/error-correlation.png"><img src="assets/figures/error-correlation.png" alt="Error correlation for CTI-MCQ"></a>
+            <p>ChatGPT-4’s errors correlated more strongly with those of LLAMA3-70B (0.55) than Gemini-1.5 (0.52).</p>
           </div>
           <div class="paperpage-gallery-card">
-            <img src="assets/figures/error-frequency.png" alt="Error frequency for CTI-MCQ">
+            <a href="assets/figures/error-frequency.png"><img src="assets/figures/error-frequency.png" alt="Error frequency for CTI-MCQ"></a>
+            <p>Questions missed by all five models included mitigation planning and the tools used by threat actors.</p>
           </div>
           <div class="paperpage-gallery-card">
-            <img src="assets/figures/mitre-cwe.png" alt="Accuracy on MITRE ATT&amp;CK and CWE questions">
+            <a href="assets/figures/mitre-cwe.png"><img src="assets/figures/mitre-cwe.png" alt="Accuracy on MITRE ATT&amp;CK and CWE questions"></a>
+            <p>Models generally answered questions drawn from CWE more accurately than those drawn from ATT&amp;CK.</p>
           </div>
           <div class="paperpage-gallery-card">
-            <img src="assets/figures/cwe-wordlen-acc.png" alt="CTI-RCM accuracy versus description length">
+            <a href="assets/figures/cwe-wordlen-acc.png"><img src="assets/figures/cwe-wordlen-acc.png" alt="CTI-RCM accuracy versus description length"></a>
+            <p>Four models reached their highest mapping accuracy on descriptions of 54–69 words.</p>
           </div>
           <div class="paperpage-gallery-card">
-            <img src="assets/figures/cvss-metric.png" alt="CVSS base metric accuracy">
+            <a href="assets/figures/cvss-metric.png"><img src="assets/figures/cvss-metric.png" alt="CVSS base metric accuracy"></a>
+            <p>Models predicted attack vector and complexity more accurately than required privileges and scope.</p>
           </div>
         </div>
       </div>

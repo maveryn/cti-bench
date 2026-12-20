@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="66" height="30" viewBox="0 0 66 30" role="img" aria-label="arXiv">
+  <rect width="66" height="30" rx="6" fill="#6c48ac"/>
+  <g transform="translate(8 7)" color="#fff" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1.5 5 8 1.5 14.5 5 8 8.5zM1.5 8l6.5 3.5L14.5 8M1.5 11l6.5 3.5 6.5-3.5"/>
+  </g>
+  <text x="28" y="19.2" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="12" fill="#fff" textLength="31" lengthAdjust="spacingAndGlyphs">arXiv</text>
+</svg>

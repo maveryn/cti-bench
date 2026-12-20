@@ -1,95 +1,67 @@
-# CTIBench
-
-CTIBench is a benchmark for evaluating large language models on practical
-Cyber Threat Intelligence (CTI) tasks. It covers CTI knowledge, vulnerability
-root-cause mapping, vulnerability severity prediction, ATT&CK technique
-extraction, and threat actor attribution.
+<h1 align="center">CTIBench</h1>
 
 <p align="center">
-  <a href="https://maveryn.github.io/cti-bench/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-14324a?style=for-the-badge"></a>
-  <a href="https://arxiv.org/abs/2406.07599"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2406.07599-b31b1b?style=for-the-badge"></a>
-  <a href="docs/assets/pdfs/ctibench.pdf"><img alt="Paper PDF" src="https://img.shields.io/badge/Paper-PDF-2563eb?style=for-the-badge"></a>
-  <a href="https://huggingface.co/datasets/AI4Sec/cti-bench"><img alt="Dataset" src="https://img.shields.io/badge/HuggingFace-Dataset-f59e0b?style=for-the-badge"></a>
-  <img alt="NeurIPS 2024 Spotlight" src="https://img.shields.io/badge/NeurIPS%202024-Spotlight-8A2BE2?style=for-the-badge">
+  <strong>A Benchmark for Evaluating LLMs in Cyber Threat Intelligence</strong><br>
+  NeurIPS 2024 · Datasets and Benchmarks Spotlight
 </p>
 
 <p align="center">
-  <img src="docs/assets/figures/ctibench-overview.png" alt="CTIBench overview" width="92%">
+  <a href="https://maveryn.github.io/cti-bench/"><img alt="Project Page" src="docs/assets/badges/project.svg"></a>
+  <a href="docs/assets/pdfs/ctibench.pdf"><img alt="Paper" src="docs/assets/badges/paper.svg"></a>
+  <a href="https://arxiv.org/abs/2406.07599"><img alt="arXiv" src="docs/assets/badges/arxiv.svg"></a>
+  <a href="https://huggingface.co/datasets/AI4Sec/cti-bench"><img alt="Dataset" src="docs/assets/badges/dataset.svg"></a>
+  <a href="evaluation/evaluation.ipynb"><img alt="Evaluation" src="docs/assets/badges/evaluation.svg"></a>
 </p>
 
-## Highlights
+CTIBench is a benchmark for evaluating how well language models apply cyber
+threat intelligence (CTI) knowledge to vulnerability descriptions and threat
+reports. It contains **4,610 examples across five tasks**. Among the five
+models evaluated, ChatGPT-4 achieved the highest accuracy on knowledge
+questions (71.0%) and root-cause mapping (72.0%). Gemini-1.5 had the lowest
+mean absolute deviation in severity scores (1.09 points).
 
-- First broad CTI benchmark for evaluating LLMs across practical intelligence tasks
-- 5 task families covering CTI knowledge, CVE/CWE reasoning, CVSS scoring, ATT&CK technique extraction, and threat attribution
-- 4,610 released benchmark examples plus a 2021 root-cause mapping comparison split
-- Evaluations for ChatGPT-3.5, ChatGPT-4, Gemini-1.5, LLAMA3-70B, and LLAMA3-8B
-- Released datasets, formatted model responses, raw logs, evaluation notebooks, and project page
+<p align="center">
+  <img src="docs/assets/figures/ctibench-overview.png" alt="CTIBench tasks and their sources" width="92%">
+</p>
 
-## Resources
+## Tasks
 
-| Resource | Link |
-| --- | --- |
-| Project page | https://maveryn.github.io/cti-bench/ |
-| Paper | https://arxiv.org/abs/2406.07599 |
-| Dataset | https://huggingface.co/datasets/AI4Sec/cti-bench |
+[Explore an example from each task](https://maveryn.github.io/cti-bench/#tasks) or download the TSV files below.
 
-## Repository Layout
+| Task | Examples | Input | Target |
+| --- | ---: | --- | --- |
+| [CTI-MCQ](data/cti-mcq.tsv) | 2,500 | CTI knowledge question | One of four options |
+| [CTI-RCM](data/cti-rcm.tsv) | 1,000 | Vulnerability description | CWE identifier |
+| [CTI-VSP](data/cti-vsp.tsv) | 1,000 | Vulnerability description | CVSS v3.1 vector |
+| [CTI-ATE](data/cti-ate.tsv) | 60 | Threat description | MITRE ATT&CK technique IDs |
+| [CTI-TAA](data/cti-taa.tsv) | 50 | Anonymized threat report | Threat actor |
 
-| Path | Description |
-| --- | --- |
-| `data/` | CTIBench task TSV files |
-| `evaluation/` | Evaluation and model-prediction notebooks |
-| `evaluation/responses/` | Formatted model responses used by the evaluation notebook |
-| `logs/` | Raw model outputs for ChatGPT-3.5, ChatGPT-4, and Gemini-1.5 |
-| `docs/` | Minimal static project page for GitHub Pages |
+The [2021 comparison split](data/cti-rcm-2021.tsv) adds 1,000 root-cause
+mapping examples outside the main benchmark. CTI-TAA reference labels are in
+the [formatted responses](evaluation/responses/cti-taa-responses.tsv).
 
-## Dataset Overview
+## Results
 
-| Task | File | Examples | Target |
-| --- | --- | ---: | --- |
-| CTI-MCQ | `data/cti-mcq.tsv` | 2,500 | Multiple-choice CTI knowledge answer |
-| CTI-RCM | `data/cti-rcm.tsv` | 1,000 | CWE root-cause mapping |
-| CTI-RCM-2021 | `data/cti-rcm-2021.tsv` | 1,000 | 2021 comparison split for CWE mapping |
-| CTI-VSP | `data/cti-vsp.tsv` | 1,000 | CVSS v3.1 vector string |
-| CTI-ATE | `data/cti-ate.tsv` | 60 | MITRE ATT&CK technique IDs |
-| CTI-TAA | `data/cti-taa.tsv` | 50 | Threat actor attribution prompt inputs |
+[Table 1 of the paper](docs/assets/pdfs/ctibench.pdf#page=7) reports accuracy
+(%) for MCQ, RCM and TAA, mean absolute deviation (MAD) for VSP, and F1 for ATE.
 
-For CTI-TAA, `data/cti-taa.tsv` contains the URL, anonymized report text, and prompt.
-The formatted response file `evaluation/responses/cti-taa-responses.tsv` includes the
-ground-truth threat actor labels used by the evaluation notebook.
+| Model | MCQ ↑ | RCM ↑ | VSP ↓ | ATE ↑ | TAA correct ↑ | TAA plausible ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ChatGPT-4 | **71.0** | **72.0** | 1.31 | **0.6388** | **52** | **86** |
+| ChatGPT-3.5 | 54.1 | 67.2 | 1.57 | 0.3108 | 44 | 62 |
+| Gemini-1.5 | 65.4 | 66.6 | **1.09** | 0.4612 | 38 | 74 |
+| LLAMA3-70B | 65.7 | 65.9 | 1.83 | 0.4720 | **52** | 80 |
+| LLAMA3-8B | 61.3 | 44.7 | 1.91 | 0.1562 | 28 | 36 |
 
-Dataset details are also available on Hugging Face:
-https://huggingface.co/datasets/AI4Sec/cti-bench
+For attribution, *correct* includes recognized aliases. *Plausible* also
+counts related groups. [Explore the error analysis](https://maveryn.github.io/cti-bench/#analysis).
 
 ## Evaluation
 
-The `evaluation/` directory contains notebooks for generating predictions and
-evaluating formatted responses. The response TSVs include predictions for:
+Open the [evaluation notebook](evaluation/evaluation.ipynb) from `evaluation/`
+and set `model_name` to a column in the [released responses](evaluation/responses/).
+The notebook scores MCQ, RCM, VSP and TAA. The ATE column above reports the
+published results. The [prediction notebook](evaluation/model-prediction.ipynb)
+and [raw logs](logs/) document how responses were collected.
 
-- ChatGPT-3.5
-- ChatGPT-4
-- Gemini-1.5
-- LLAMA3-70B
-- LLAMA3-8B
-
-The main evaluation metrics are accuracy for CTI-MCQ and CTI-RCM, mean absolute
-deviation for CTI-VSP, F1 for CTI-ATE, and correct/plausible accuracy for CTI-TAA.
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=maveryn/cti-bench&type=date&legend=top-left)](https://www.star-history.com/#maveryn/cti-bench&type=date&legend=top-left)
-
-## Citation
-
-If you use CTIBench, please cite:
-
-```bibtex
-@article{alam2024ctibench,
-  title={Ctibench: A benchmark for evaluating llms in cyber threat intelligence},
-  author={Alam, Md Tanvirul and Bhusal, Dipkamal and Nguyen, Le and Rastogi, Nidhi},
-  journal={Advances in Neural Information Processing Systems},
-  volume={37},
-  pages={50805--50825},
-  year={2024}
-}
-```
+[Download BibTeX](CITATION.bib) · [License](LICENSE.txt)

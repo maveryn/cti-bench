@@ -38,7 +38,7 @@ a {
 }
 
 .paperpage-hero .hero-body {
-  padding-top: 4.5rem;
+  padding-top: 2.5rem;
   padding-bottom: 2.5rem;
 }
 
@@ -117,7 +117,7 @@ a {
 
 .paperpage-showcase-wrap {
   max-width: 72rem;
-  margin: 2rem auto 0;
+  margin: 1.25rem auto 0;
 }
 
 .paperpage-teaser-frame,
@@ -293,12 +293,12 @@ a {
 .paperpage-results-table td {
   padding: 0.7rem 0.85rem;
   border-bottom: 1px solid rgba(20, 50, 74, 0.1);
-  text-align: right;
+  text-align: right !important;
 }
 
 .paperpage-results-table th:first-child,
 .paperpage-results-table td:first-child {
-  text-align: left;
+  text-align: left !important;
 }
 
 .paperpage-results-table th {
@@ -336,7 +336,7 @@ pre {
 
 @media (max-width: 700px) {
   .paperpage-hero .hero-body {
-    padding-top: 3rem;
+    padding-top: 1.75rem;
   }
 
   .author-sep {
@@ -347,4 +347,72 @@ pre {
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+.paperpage-nav {
+  width: min(960px, 92%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem, 3vw, 1.7rem);
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--paperpage-border);
+  font-size: clamp(.8rem, 2.7vw, .96rem);
+  font-weight: 600;
+}
+
+.paperpage-nav a { color: var(--paperpage-ink); }
+.paperpage-nav a:hover, .paperpage-task-grid summary:hover { text-decoration: underline; }
+.paperpage-nav a:first-child {
+  margin-right: auto;
+  font: 700 clamp(1.05rem, 4vw, 1.45rem) "Cormorant Garamond", Georgia, serif;
+}
+
+.publication-title span {
+  display: block;
+  margin-top: .35em;
+  font-size: clamp(1.4rem, 2.65vw, 2.2rem);
+  line-height: 1.12;
+}
+
+.research-question {
+  max-width: 48rem;
+  margin: 1.7rem auto 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.examples-note, .result-note, .paperpage-gallery-card p {
+  color: var(--paperpage-muted);
+  line-height: 1.5;
+}
+
+.examples-note { margin-bottom: 1rem; }
+.paperpage-gallery-card p { padding: .8rem 1rem 1rem; }
+.paperpage-task-grid .paperpage-card { min-width: 0; }
+.paperpage-task-grid details { padding-top: .85rem; }
+.paperpage-task-grid summary { cursor: pointer; font-weight: 600; }
+.paperpage-task-grid details p { margin-top: .6rem; color: var(--paperpage-ink); }
+.paperpage-task-grid ol { margin: .45rem 0 0 1.4rem; }
+.paperpage-task-grid code { color: inherit; background: transparent; padding: 0; overflow-wrap: anywhere; }
+.paperpage-task-grid .reference { padding-top: .55rem; border-top: 1px solid var(--paperpage-border); }
+.paperpage-results-table { font-variant-numeric: tabular-nums; }
+.paperpage-results-table thead { background: var(--paperpage-surface); }
+.paperpage-results-table td:first-child { position: sticky; left: 0; background: #fff; font-weight: 600; }
+.paperpage-results-table th:first-child { position: sticky; left: 0; background: var(--paperpage-surface); }
+.paperpage-results-table td:has(strong) { background: #fbf6ee; }
+.paperpage-results-table tbody tr:hover td { background: #f4efe7; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 495px) {
+  .publication-links { display: grid; grid-template-columns: repeat(2, minmax(0, 8rem)); }
+  .publication-authors { display: grid; grid-template-columns: repeat(2, 1fr); font-size: 1rem; }
+  .author-sep { display: none; }
+  .publication-links .button.is-dark { padding-inline: .5rem; }
 }
