@@ -84,5 +84,3 @@ If you use CTIBench in your research, please cite the paper.
   year = {2024}
 }
 ```
-
-[Download BibTeX](CITATION.bib)
