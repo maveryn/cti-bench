@@ -64,4 +64,25 @@ The notebook scores MCQ, RCM, VSP and TAA. The ATE column above reports the
 published results. The [prediction notebook](evaluation/model-prediction.ipynb)
 and [raw logs](logs/) document how responses were collected.
 
-[Download BibTeX](CITATION.bib) · [License](LICENSE.txt)
+[License](LICENSE.txt)
+
+## Star History
+
+[![CTIBench Star History](https://api.star-history.com/svg?repos=maveryn/cti-bench&type=date&legend=top-left)](https://www.star-history.com/#maveryn/cti-bench&type=date&legend=top-left)
+
+## Citation
+
+If you use CTIBench in your research, please cite the paper.
+
+```bibtex
+@article{alam2024ctibench,
+  title = {CTIBench: A Benchmark for Evaluating LLMs in Cyber Threat Intelligence},
+  author = {Alam, Md Tanvirul and Bhusal, Dipkamal and Nguyen, Le and Rastogi, Nidhi},
+  journal = {Advances in Neural Information Processing Systems},
+  volume = {37},
+  pages = {50805--50825},
+  year = {2024}
+}
+```
+
+[Download BibTeX](CITATION.bib)
